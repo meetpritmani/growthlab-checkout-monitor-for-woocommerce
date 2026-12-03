@@ -1,0 +1,203 @@
+/* GrowthLab Checkout Monitor admin styles. */
+
+.glcmwc-wrap .nav-tab-wrapper {
+	margin-bottom: 16px;
+}
+
+.glcmwc-range {
+	float: none;
+	margin: 0 0 12px;
+}
+
+.glcmwc-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+	gap: 16px;
+	margin: 0 0 16px;
+}
+
+.glcmwc-card,
+.glcmwc-panel {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	padding: 16px;
+}
+
+.glcmwc-card {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	border-top: 3px solid #8c8f94;
+}
+
+.glcmwc-card--bad {
+	border-top-color: #d63638;
+}
+
+.glcmwc-card--good {
+	border-top-color: #00a32a;
+}
+
+.glcmwc-card__label {
+	color: #50575e;
+	font-size: 13px;
+}
+
+.glcmwc-card__value {
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 1.3;
+	color: #1d2327;
+}
+
+.glcmwc-card__note {
+	color: #646970;
+	font-size: 12px;
+}
+
+.glcmwc-panel {
+	margin: 0 0 16px;
+}
+
+.glcmwc-panel h2 {
+	margin-top: 0;
+	font-size: 14px;
+}
+
+.glcmwc-columns {
+	display: grid;
+	grid-template-columns: 2fr 1fr;
+	gap: 16px;
+}
+
+@media (max-width: 960px) {
+	.glcmwc-columns {
+		grid-template-columns: 1fr;
+	}
+}
+
+.glcmwc-chart {
+	width: 100%;
+	height: auto;
+	display: block;
+}
+
+.glcmwc-chart__grid {
+	stroke: #f0f0f1;
+	stroke-width: 1;
+}
+
+.glcmwc-chart__axis {
+	fill: #646970;
+	font-size: 11px;
+}
+
+.glcmwc-chart__failed {
+	fill: #f0a5a6;
+}
+
+.glcmwc-chart__recovered {
+	fill: #00a32a;
+}
+
+.glcmwc-legend {
+	color: #50575e;
+	font-size: 12px;
+}
+
+.glcmwc-legend__failed,
+.glcmwc-legend__recovered {
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	border-radius: 2px;
+	margin: 0 4px 0 8px;
+	vertical-align: -1px;
+}
+
+.glcmwc-legend__failed {
+	background: #f0a5a6;
+	margin-left: 0;
+}
+
+.glcmwc-legend__recovered {
+	background: #00a32a;
+}
+
+.glcmwc-bars {
+	margin: 0 0 16px;
+}
+
+.glcmwc-bars li {
+	display: grid;
+	grid-template-columns: 110px 1fr 40px;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 6px;
+}
+
+.glcmwc-bars__label {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.glcmwc-bars__track {
+	background: #f0f0f1;
+	border-radius: 3px;
+	height: 8px;
+}
+
+.glcmwc-bars__fill {
+	display: block;
+	background: #2271b1;
+	border-radius: 3px;
+	height: 8px;
+}
+
+.glcmwc-bars__value {
+	text-align: right;
+	color: #50575e;
+}
+
+.glcmwc-status {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 10px;
+	background: #f0f0f1;
+	color: #50575e;
+	font-size: 12px;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.glcmwc-status--lost,
+.glcmwc-status--open {
+	background: #fcf0f1;
+	color: #8a2424;
+}
+
+.glcmwc-status--recovered,
+.glcmwc-status--resolved {
+	background: #edfaef;
+	color: #005c12;
+}
+
+.glcmwc-status--ignored {
+	background: #f6f7f7;
+	color: #646970;
+}
+
+.glcmwc-empty {
+	max-width: 640px;
+}
+
+.glcmwc-inline-form {
+	display: inline-block;
+}
+
+.glcmwc-role {
+	display: inline-block;
+	margin: 0 16px 6px 0;
+}
