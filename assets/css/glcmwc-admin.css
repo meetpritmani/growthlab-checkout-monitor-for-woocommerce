@@ -201,3 +201,23 @@
 	display: inline-block;
 	margin: 0 16px 6px 0;
 }
+
+.glcmwc-wrap .wp-list-table .column-message {
+	width: 34%;
+}
+
+.glcmwc-wrap .wp-list-table .column-created_at,
+.glcmwc-wrap .wp-list-table .column-first_seen,
+.glcmwc-wrap .wp-list-table .column-last_seen {
+	width: 11%;
+}
+
+.glcmwc-wrap .wp-list-table code {
+	font-size: 11px;
+	word-break: break-all;
+}
+
+.glcmwc-wrap .wp-list-table .column-outcome,
+.glcmwc-wrap .wp-list-table .column-status {
+	width: 130px;
+}

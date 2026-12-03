@@ -154,8 +154,8 @@ final class GLCMWC_Dashboard {
 	 * @return void
 	 */
 	private static function chart( array $series, $hourly ) {
-		$width  = 720;
-		$height = 220;
+		$width  = 1100;
+		$height = 260;
 		$left   = 36;
 		$bottom = 28;
 		$top    = 12;

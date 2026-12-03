@@ -1,0 +1,596 @@
+# Copyright (C) 2026 meetpritmani
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: GrowthLab Checkout Monitor for WooCommerce 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/growthlab-checkout-monitor-for-woocommerce\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-03T17:40:33+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: growthlab-checkout-monitor-for-woocommerce\n"
+
+#. Plugin Name of the plugin
+#: growthlab-checkout-monitor-for-woocommerce.php
+msgid "GrowthLab Checkout Monitor for WooCommerce"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: growthlab-checkout-monitor-for-woocommerce.php
+msgid "https://github.com/meetpritmani/growthlab-checkout-monitor-for-woocommerce"
+msgstr ""
+
+#. Description of the plugin
+#: growthlab-checkout-monitor-for-woocommerce.php
+msgid "Logs every failed WooCommerce checkout attempt — validation errors, payment declines, Store API errors and checkout JavaScript crashes — and shows how much revenue they cost."
+msgstr ""
+
+#. Author of the plugin
+#: growthlab-checkout-monitor-for-woocommerce.php
+msgid "meetpritmani"
+msgstr ""
+
+#. Author URI of the plugin
+#: growthlab-checkout-monitor-for-woocommerce.php
+msgid "https://github.com/meetpritmani"
+msgstr ""
+
+#: includes/admin/class-glcmwc-admin.php:69
+#: includes/admin/class-glcmwc-admin.php:70
+#: includes/admin/class-glcmwc-admin.php:153
+msgid "Checkout Monitor"
+msgstr ""
+
+#: includes/admin/class-glcmwc-admin.php:115
+#: includes/admin/class-glcmwc-admin.php:146
+msgid "Dashboard"
+msgstr ""
+
+#: includes/admin/class-glcmwc-admin.php:116
+#: includes/admin/class-glcmwc-admin.php:149
+msgid "Settings"
+msgstr ""
+
+#: includes/admin/class-glcmwc-admin.php:141
+msgid "You do not have permission to view this page."
+msgstr ""
+
+#: includes/admin/class-glcmwc-admin.php:147
+msgid "Issues"
+msgstr ""
+
+#: includes/admin/class-glcmwc-admin.php:148
+msgid "Event log"
+msgstr ""
+
+#: includes/admin/class-glcmwc-admin.php:196
+msgid "Test failure logged. It now shows in the dashboard and event log."
+msgstr ""
+
+#: includes/admin/class-glcmwc-admin.php:197
+msgid "Issues updated."
+msgstr ""
+
+#: includes/admin/class-glcmwc-admin.php:212
+#: includes/admin/class-glcmwc-export.php:24
+#: includes/admin/class-glcmwc-issues-table.php:73
+msgid "You do not have permission to do this."
+msgstr ""
+
+#: includes/admin/class-glcmwc-admin.php:220
+msgid "Test failure from GrowthLab Checkout Monitor. You can resolve or ignore this issue."
+msgstr ""
+
+#: includes/admin/class-glcmwc-admin.php:249
+msgid "Send test failure"
+msgstr ""
+
+#: includes/admin/class-glcmwc-admin.php:261
+msgid "Checkout error"
+msgstr ""
+
+#: includes/admin/class-glcmwc-admin.php:262
+msgid "Payment"
+msgstr ""
+
+#: includes/admin/class-glcmwc-admin.php:263
+msgid "Block checkout"
+msgstr ""
+
+#: includes/admin/class-glcmwc-admin.php:264
+msgid "Order failed"
+msgstr ""
+
+#: includes/admin/class-glcmwc-admin.php:265
+msgid "JavaScript"
+msgstr ""
+
+#: includes/admin/class-glcmwc-admin.php:266
+msgid "Visible notice"
+msgstr ""
+
+#: includes/admin/class-glcmwc-admin.php:280
+#: includes/admin/class-glcmwc-issues-table.php:108
+msgid "Open"
+msgstr ""
+
+#: includes/admin/class-glcmwc-admin.php:281
+#: includes/admin/class-glcmwc-issues-table.php:109
+msgid "Resolved"
+msgstr ""
+
+#: includes/admin/class-glcmwc-admin.php:282
+#: includes/admin/class-glcmwc-issues-table.php:110
+msgid "Ignored"
+msgstr ""
+
+#: includes/admin/class-glcmwc-dashboard.php:47
+msgid "Failed attempts"
+msgstr ""
+
+#: includes/admin/class-glcmwc-dashboard.php:48
+#: includes/admin/class-glcmwc-issues-table.php:140
+msgid "Lost revenue"
+msgstr ""
+
+#: includes/admin/class-glcmwc-dashboard.php:50
+msgid "Recovered revenue"
+msgstr ""
+
+#. translators: %s: number of recovered attempts.
+#: includes/admin/class-glcmwc-dashboard.php:54
+#, php-format
+msgid "%s attempts recovered"
+msgstr ""
+
+#: includes/admin/class-glcmwc-dashboard.php:57
+msgid "Failure rate"
+msgstr ""
+
+#. translators: %s: number of orders.
+#: includes/admin/class-glcmwc-dashboard.php:61
+#, php-format
+msgid "vs %s orders placed"
+msgstr ""
+
+#: includes/admin/class-glcmwc-dashboard.php:66
+msgid "Failed vs recovered attempts"
+msgstr ""
+
+#: includes/admin/class-glcmwc-dashboard.php:73
+msgid "By source"
+msgstr ""
+
+#: includes/admin/class-glcmwc-dashboard.php:74
+msgid "By payment method"
+msgstr ""
+
+#: includes/admin/class-glcmwc-dashboard.php:78
+msgid "Failed attempts and revenue exclude JavaScript errors and ignored issues. An attempt counts as recovered when the same shopper places an order within one hour."
+msgstr ""
+
+#: includes/admin/class-glcmwc-dashboard.php:109
+#: includes/admin/class-glcmwc-events-table.php:189
+msgid "Last 24 hours"
+msgstr ""
+
+#: includes/admin/class-glcmwc-dashboard.php:110
+#: includes/admin/class-glcmwc-events-table.php:190
+msgid "Last 7 days"
+msgstr ""
+
+#: includes/admin/class-glcmwc-dashboard.php:111
+#: includes/admin/class-glcmwc-events-table.php:191
+msgid "Last 30 days"
+msgstr ""
+
+#: includes/admin/class-glcmwc-dashboard.php:176
+msgid "Failed and recovered checkout attempts over time"
+msgstr ""
+
+#. translators: 1: date or hour, 2: failed attempts, 3: recovered attempts.
+#: includes/admin/class-glcmwc-dashboard.php:195
+#, php-format
+msgid "%1$s: %2$d failed, %3$d recovered"
+msgstr ""
+
+#: includes/admin/class-glcmwc-dashboard.php:219
+msgid "Failed"
+msgstr ""
+
+#: includes/admin/class-glcmwc-dashboard.php:219
+#: includes/admin/class-glcmwc-events-table.php:226
+msgid "Recovered"
+msgstr ""
+
+#: includes/admin/class-glcmwc-dashboard.php:238
+msgid "Top open issues"
+msgstr ""
+
+#: includes/admin/class-glcmwc-dashboard.php:241
+msgid "No open issues."
+msgstr ""
+
+#: includes/admin/class-glcmwc-dashboard.php:247
+#: includes/admin/class-glcmwc-events-table.php:135
+#: includes/admin/class-glcmwc-issues-table.php:137
+#: includes/class-glcmwc-privacy.php:130
+msgid "Error"
+msgstr ""
+
+#: includes/admin/class-glcmwc-dashboard.php:248
+#: includes/admin/class-glcmwc-issues-table.php:139
+msgid "Events"
+msgstr ""
+
+#: includes/admin/class-glcmwc-dashboard.php:249
+#: includes/admin/class-glcmwc-events-table.php:225
+#: includes/admin/class-glcmwc-events-table.php:347
+msgid "Lost"
+msgstr ""
+
+#: includes/admin/class-glcmwc-dashboard.php:264
+msgid "All issues"
+msgstr ""
+
+#: includes/admin/class-glcmwc-dashboard.php:280
+msgid "Nothing yet."
+msgstr ""
+
+#: includes/admin/class-glcmwc-dashboard.php:309
+msgid "No failed checkouts yet"
+msgstr ""
+
+#: includes/admin/class-glcmwc-dashboard.php:310
+msgid "Monitoring is on. Failed checkout attempts on the classic and block checkout will appear here as they happen."
+msgstr ""
+
+#: includes/admin/class-glcmwc-dashboard.php:311
+msgid "Admins and shop managers are ignored by default, so your own test orders will not show. Log out, or send a test failure:"
+msgstr ""
+
+#: includes/admin/class-glcmwc-events-table.php:108
+msgid "Show all events"
+msgstr ""
+
+#: includes/admin/class-glcmwc-events-table.php:111
+msgid "Session timeline"
+msgstr ""
+
+#: includes/admin/class-glcmwc-events-table.php:112
+msgid "Every failed attempt by this shopper, oldest first."
+msgstr ""
+
+#: includes/admin/class-glcmwc-events-table.php:121
+msgid "Events for issue"
+msgstr ""
+
+#: includes/admin/class-glcmwc-events-table.php:134
+msgid "Time"
+msgstr ""
+
+#: includes/admin/class-glcmwc-events-table.php:136
+#: includes/admin/class-glcmwc-issues-table.php:138
+msgid "Source"
+msgstr ""
+
+#: includes/admin/class-glcmwc-events-table.php:137
+#: includes/class-glcmwc-privacy.php:134
+msgid "Payment method"
+msgstr ""
+
+#: includes/admin/class-glcmwc-events-table.php:138
+msgid "Checkout"
+msgstr ""
+
+#: includes/admin/class-glcmwc-events-table.php:139
+msgid "Cart"
+msgstr ""
+
+#: includes/admin/class-glcmwc-events-table.php:140
+msgid "Customer"
+msgstr ""
+
+#: includes/admin/class-glcmwc-events-table.php:141
+msgid "Outcome"
+msgstr ""
+
+#: includes/admin/class-glcmwc-events-table.php:187
+msgid "Date range"
+msgstr ""
+
+#: includes/admin/class-glcmwc-events-table.php:192
+msgid "Last 90 days"
+msgstr ""
+
+#: includes/admin/class-glcmwc-events-table.php:203
+msgid "All sources"
+msgstr ""
+
+#: includes/admin/class-glcmwc-events-table.php:209
+msgid "All payment methods"
+msgstr ""
+
+#: includes/admin/class-glcmwc-events-table.php:213
+msgid "All checkouts"
+msgstr ""
+
+#: includes/admin/class-glcmwc-events-table.php:215
+#: includes/admin/class-glcmwc-events-table.php:317
+msgid "Classic"
+msgstr ""
+
+#: includes/admin/class-glcmwc-events-table.php:216
+#: includes/admin/class-glcmwc-events-table.php:317
+msgid "Block"
+msgstr ""
+
+#: includes/admin/class-glcmwc-events-table.php:223
+msgid "Any outcome"
+msgstr ""
+
+#: includes/admin/class-glcmwc-events-table.php:231
+msgid "Filter"
+msgstr ""
+
+#: includes/admin/class-glcmwc-events-table.php:246
+msgid "Export CSV"
+msgstr ""
+
+#: includes/admin/class-glcmwc-events-table.php:291
+msgid "Same error"
+msgstr ""
+
+#: includes/admin/class-glcmwc-events-table.php:295
+msgid "View session"
+msgstr ""
+
+#. translators: %d: number of items.
+#: includes/admin/class-glcmwc-events-table.php:322
+#, php-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-glcmwc-events-table.php:327
+msgid "Registered"
+msgstr ""
+
+#: includes/admin/class-glcmwc-events-table.php:327
+msgid "Guest"
+msgstr ""
+
+#: includes/admin/class-glcmwc-events-table.php:343
+msgid "Logged"
+msgstr ""
+
+#. translators: %s: order number.
+#: includes/admin/class-glcmwc-events-table.php:353
+#, php-format
+msgid "Recovered #%s"
+msgstr ""
+
+#: includes/admin/class-glcmwc-events-table.php:368
+msgid "No failed checkout attempts match these filters."
+msgstr ""
+
+#: includes/admin/class-glcmwc-issues-table.php:111
+msgid "All"
+msgstr ""
+
+#: includes/admin/class-glcmwc-issues-table.php:141
+msgid "First seen"
+msgstr ""
+
+#: includes/admin/class-glcmwc-issues-table.php:142
+msgid "Last seen"
+msgstr ""
+
+#: includes/admin/class-glcmwc-issues-table.php:143
+msgid "Status"
+msgstr ""
+
+#: includes/admin/class-glcmwc-issues-table.php:168
+msgid "Mark resolved"
+msgstr ""
+
+#: includes/admin/class-glcmwc-issues-table.php:169
+msgid "Ignore"
+msgstr ""
+
+#: includes/admin/class-glcmwc-issues-table.php:170
+msgid "Reopen"
+msgstr ""
+
+#: includes/admin/class-glcmwc-issues-table.php:268
+msgid "No issues here."
+msgstr ""
+
+#: includes/admin/class-glcmwc-settings-page.php:64
+msgid "Keep data for"
+msgstr ""
+
+#. translators: %d: number of days.
+#: includes/admin/class-glcmwc-settings-page.php:68
+#, php-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-glcmwc-settings-page.php:70
+msgid "Older events are deleted automatically once a day."
+msgstr ""
+
+#: includes/admin/class-glcmwc-settings-page.php:73
+msgid "Browser capture"
+msgstr ""
+
+#: includes/admin/class-glcmwc-settings-page.php:75
+msgid "Record JavaScript errors and the error messages shoppers see on the cart and checkout pages"
+msgstr ""
+
+#: includes/admin/class-glcmwc-settings-page.php:76
+msgid "Loads a small script (under 3 KB) on those two pages only. Catches block checkout field errors that never reach the server."
+msgstr ""
+
+#: includes/admin/class-glcmwc-settings-page.php:79
+#: includes/admin/class-glcmwc-settings-page.php:80
+msgid "Ignore these roles"
+msgstr ""
+
+#: includes/admin/class-glcmwc-settings-page.php:84
+msgid "Failures by logged-in users with these roles are not recorded, so your own test orders stay out of the data."
+msgstr ""
+
+#: includes/admin/class-glcmwc-settings-page.php:87
+msgid "Alert email"
+msgstr ""
+
+#: includes/admin/class-glcmwc-settings-page.php:89
+msgid "Leave empty to use the site admin email."
+msgstr ""
+
+#: includes/admin/class-glcmwc-settings-page.php:92
+msgid "Spike alert"
+msgstr ""
+
+#: includes/admin/class-glcmwc-settings-page.php:94
+msgid "failed attempts within 15 minutes"
+msgstr ""
+
+#: includes/admin/class-glcmwc-settings-page.php:95
+msgid "Set to 0 to turn spike alerts off. At most one spike email per hour."
+msgstr ""
+
+#: includes/admin/class-glcmwc-settings-page.php:98
+msgid "New error alert"
+msgstr ""
+
+#: includes/admin/class-glcmwc-settings-page.php:100
+msgid "Email me when a new kind of checkout error appears"
+msgstr ""
+
+#: includes/admin/class-glcmwc-settings-page.php:101
+msgid "Grouped into at most one email per hour."
+msgstr ""
+
+#: includes/admin/class-glcmwc-settings-page.php:104
+msgid "Uninstall"
+msgstr ""
+
+#: includes/admin/class-glcmwc-settings-page.php:106
+msgid "Delete all Checkout Monitor data when the plugin is deleted"
+msgstr ""
+
+#: includes/admin/class-glcmwc-settings-page.php:113
+msgid "Check it works"
+msgstr ""
+
+#: includes/admin/class-glcmwc-settings-page.php:114
+msgid "Log a sample failure to see how it appears in the dashboard, issues and event log."
+msgstr ""
+
+#. translators: 1: site name, 2: number of failed checkouts.
+#: includes/class-glcmwc-alerts.php:111
+#, php-format
+msgid "[%1$s] %2$d failed checkouts in the last 15 minutes"
+msgstr ""
+
+#. translators: %d: number of failed checkouts.
+#: includes/class-glcmwc-alerts.php:115
+#, php-format
+msgid "%d checkout attempts failed on your store in the last 15 minutes. That is above your alert threshold."
+msgstr ""
+
+#: includes/class-glcmwc-alerts.php:118
+msgid "If you just updated a plugin, theme or payment gateway, check that first."
+msgstr ""
+
+#: includes/class-glcmwc-alerts.php:119
+msgid "See what failed:"
+msgstr ""
+
+#. translators: 1: site name, 2: number of new checkout errors.
+#: includes/class-glcmwc-alerts.php:135
+#, php-format
+msgid "[%1$s] %2$d new checkout error"
+msgid_plural "[%1$s] %2$d new checkout errors"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-glcmwc-alerts.php:137
+msgid "New kinds of checkout errors appeared on your store:"
+msgstr ""
+
+#: includes/class-glcmwc-alerts.php:144
+msgid "Review them:"
+msgstr ""
+
+#: includes/class-glcmwc-alerts.php:157
+msgid "Sent by GrowthLab Checkout Monitor. Change alert settings:"
+msgstr ""
+
+#: includes/class-glcmwc-capture-orders.php:163
+msgid "Order status changed to Failed."
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: includes/class-glcmwc-capture-store-api.php:93
+#, php-format
+msgid "Checkout request failed with HTTP status %d."
+msgstr ""
+
+#: includes/class-glcmwc-plugin.php:138
+msgid "GrowthLab Checkout Monitor needs WooCommerce to be installed and active."
+msgstr ""
+
+#: includes/class-glcmwc-privacy.php:63
+msgid "When a checkout attempt fails, this store records the error message shown, the payment method chosen, the cart total and item count, the browser family and version, and the page address without query parameters. Card numbers, email addresses and phone numbers are masked before anything is saved."
+msgstr ""
+
+#: includes/class-glcmwc-privacy.php:64
+msgid "For logged-in customers the account ID is stored with the record. For guests only a one-way hash of the shopping session is stored. IP addresses are not stored. Records are deleted automatically after the retention period set by the store, and none of this data is sent to any third party."
+msgstr ""
+
+#: includes/class-glcmwc-privacy.php:66
+msgid "GrowthLab Checkout Monitor"
+msgstr ""
+
+#: includes/class-glcmwc-privacy.php:77
+#: includes/class-glcmwc-privacy.php:92
+msgid "Checkout Monitor records"
+msgstr ""
+
+#: includes/class-glcmwc-privacy.php:122
+msgid "Failed checkout attempts"
+msgstr ""
+
+#: includes/class-glcmwc-privacy.php:126
+msgid "Date (UTC)"
+msgstr ""
+
+#: includes/class-glcmwc-privacy.php:138
+msgid "Cart total"
+msgstr ""
+
+#: includes/class-glcmwc-privacy.php:142
+msgid "Browser"
+msgstr ""
+
+#: includes/class-glcmwc-rest.php:145
+msgid "Browser capture is turned off."
+msgstr ""
+
+#: includes/class-glcmwc-rest.php:149
+msgid "Payload too large."
+msgstr ""
+
+#: includes/class-glcmwc-rest.php:155
+msgid "Invalid or expired request."
+msgstr ""

@@ -33,9 +33,14 @@ final class GLCMWC_REST {
 	const MAX_BODY = 4096;
 
 	/**
-	 * Events allowed per session per window.
+	 * Events allowed per shopper session per window.
 	 */
 	const RATE_LIMIT = 20;
+
+	/**
+	 * Events allowed per IP address per window (covers clients that drop cookies).
+	 */
+	const RATE_LIMIT_IP = 60;
 
 	/**
 	 * Rate-limit window, in seconds.
@@ -167,7 +172,7 @@ final class GLCMWC_REST {
 
 		$context = GLCMWC_Context::instance();
 
-		if ( ! $this->within_rate_limit( $context->session_hash() ) ) {
+		if ( ! $this->within_rate_limit() ) {
 			return new WP_REST_Response( array( 'logged' => false ), 429 );
 		}
 
@@ -213,23 +218,36 @@ final class GLCMWC_REST {
 	}
 
 	/**
-	 * Count this request against the session's (or address's) limit.
+	 * Count this request against the per-IP limit and, when a real session exists, the per-session limit.
 	 *
-	 * @param string $session_hash Session hash.
-	 * @return bool True when still within the limit.
+	 * @return bool True when still within both limits.
 	 */
-	private function within_rate_limit( $session_hash ) {
-		$who = $session_hash;
+	private function within_rate_limit() {
+		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
 
-		if ( '' === $who ) {
-			$ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
-			$who = GLCMWC_Context::hash_id( 'ip:' . $ip );
+		if ( ! $this->bump( 'ip:' . $ip, self::RATE_LIMIT_IP ) ) {
+			return false;
 		}
 
-		$key   = 'glcmwc_rl_' . substr( md5( $who ), 0, 20 );
+		if ( function_exists( 'WC' ) && WC()->session && WC()->session->has_session() ) {
+			return $this->bump( 'session:' . GLCMWC_Context::instance()->session_hash(), self::RATE_LIMIT );
+		}
+
+		return true;
+	}
+
+	/**
+	 * Increment one counter.
+	 *
+	 * @param string $who   Identifier (hashed before use).
+	 * @param int    $limit Maximum per window.
+	 * @return bool True when the counter was still under the limit.
+	 */
+	private function bump( $who, $limit ) {
+		$key   = 'glcmwc_rl_' . substr( GLCMWC_Context::hash_id( $who ), 0, 24 );
 		$count = (int) get_transient( $key );
 
-		if ( $count >= self::RATE_LIMIT ) {
+		if ( $count >= $limit ) {
 			return false;
 		}
 

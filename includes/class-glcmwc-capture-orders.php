@@ -42,25 +42,60 @@ final class GLCMWC_Capture_Orders {
 	}
 
 	/**
-	 * Log a failed order unless this checkout already logged it.
+	 * Orders that failed in this request, logged at shutdown.
+	 *
+	 * @var int[]
+	 */
+	private $pending = array();
+
+	/**
+	 * Queue a failed order. Logging waits until the end of the request, so a checkout
+	 * that reports the same failure as a notice is logged once, with the shopper's message.
 	 *
 	 * @param int           $order_id Order ID.
 	 * @param WC_Order|null $order    Order.
 	 * @return void
 	 */
 	public function capture_failed( $order_id, $order = null ) {
-		$order = $order instanceof WC_Order ? $order : wc_get_order( $order_id );
-
-		if ( ! $order ) {
-			return;
-		}
+		unset( $order );
 
 		// Staff changing the status by hand on the order screen is not a checkout failure.
 		if ( is_admin() && ! wp_doing_ajax() && current_user_can( 'edit_shop_orders' ) ) {
 			return;
 		}
 
-		$order_id = (int) $order->get_id();
+		if ( empty( $this->pending ) ) {
+			add_action( 'shutdown', array( $this, 'flush' ), 1 );
+		}
+
+		$this->pending[ absint( $order_id ) ] = absint( $order_id );
+	}
+
+	/**
+	 * Log queued failed orders that nothing else logged.
+	 *
+	 * @return void
+	 */
+	public function flush() {
+		foreach ( $this->pending as $order_id ) {
+			$this->log_order( $order_id );
+		}
+
+		$this->pending = array();
+	}
+
+	/**
+	 * Log one failed order unless it already has an event.
+	 *
+	 * @param int $order_id Order ID.
+	 * @return void
+	 */
+	private function log_order( $order_id ) {
+		$order = wc_get_order( $order_id );
+
+		if ( ! $order || ! $order->has_status( 'failed' ) ) {
+			return;
+		}
 
 		if ( GLCMWC_Logger::logged_order( $order_id ) || GLCMWC_Event_Repository::has_recent_order_event( $order_id, 60 ) ) {
 			return;
@@ -72,24 +107,7 @@ final class GLCMWC_Capture_Orders {
 			return;
 		}
 
-		$message = '';
-		$notes   = wc_get_order_notes(
-			array(
-				'order_id' => $order_id,
-				'limit'    => 1,
-				'orderby'  => 'date_created_gmt',
-				'order'    => 'DESC',
-			)
-		);
-
-		if ( ! empty( $notes ) && isset( $notes[0]->content ) ) {
-			$message = (string) $notes[0]->content;
-		}
-
-		if ( '' === trim( wp_strip_all_tags( $message ) ) ) {
-			$message = __( 'Order status changed to Failed.', 'growthlab-checkout-monitor-for-woocommerce' );
-		}
-
+		$message     = self::failure_note( $order_id );
 		$created_via = (string) $order->get_created_via();
 
 		GLCMWC_Logger::log(
@@ -110,5 +128,38 @@ final class GLCMWC_Capture_Orders {
 				'skip_ignore'   => true,
 			)
 		);
+	}
+
+	/**
+	 * The most useful recent order note: the gateway's reason, not email or status bookkeeping.
+	 *
+	 * @param int $order_id Order ID.
+	 * @return string
+	 */
+	public static function failure_note( $order_id ) {
+		$notes = wc_get_order_notes(
+			array(
+				'order_id' => $order_id,
+				'limit'    => 5,
+				'orderby'  => 'date_created_gmt',
+				'order'    => 'DESC',
+			)
+		);
+
+		foreach ( (array) $notes as $note ) {
+			$text = trim( wp_strip_all_tags( isset( $note->content ) ? (string) $note->content : '' ) );
+
+			// Skip WooCommerce's own "Email ... sent" bookkeeping notes.
+			if ( '' === $text || 1 === preg_match( '/^Email\s/u', $text ) ) {
+				continue;
+			}
+
+			// Drop the trailing status-change sentence WooCommerce appends to gateway notes.
+			$reason = trim( (string) preg_replace( '/\s*Order status changed from .+ to .+\.$/u', '', $text ) );
+
+			return '' !== $reason ? $reason : $text;
+		}
+
+		return __( 'Order status changed to Failed.', 'growthlab-checkout-monitor-for-woocommerce' );
 	}
 }

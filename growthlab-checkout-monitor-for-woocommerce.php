@@ -14,7 +14,7 @@
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
  * WC requires at least: 8.0
- * WC tested up to:   11.0
+ * WC tested up to:   11.3
  *
  * @package GrowthLab_Checkout_Monitor_For_WooCommerce
  */

@@ -163,6 +163,23 @@ final class GLCMWC_Context {
 			$snapshot['items_count'] = (int) WC()->cart->get_cart_contents_count();
 		}
 
+		// On custom REST routes the cart totals are not calculated; read the stored session copy instead.
+		if ( function_exists( 'WC' ) && WC()->session ) {
+			$totals = WC()->session->get( 'cart_totals' );
+
+			if ( $snapshot['cart_total'] <= 0 && is_array( $totals ) && isset( $totals['total'] ) ) {
+				$snapshot['cart_total'] = (float) $totals['total'];
+			}
+
+			$items = WC()->session->get( 'cart' );
+
+			if ( 0 === $snapshot['items_count'] && is_array( $items ) ) {
+				foreach ( $items as $item ) {
+					$snapshot['items_count'] += isset( $item['quantity'] ) ? absint( $item['quantity'] ) : 0;
+				}
+			}
+		}
+
 		return $snapshot;
 	}
 

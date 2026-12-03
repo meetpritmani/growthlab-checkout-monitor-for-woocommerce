@@ -40,6 +40,7 @@ final class GLCMWC_Event_Repository {
 	 */
 	const STATUSES = array( 'open', 'resolved', 'ignored' );
 
+
 	/**
 	 * Insert one event and update its issue.
 	 *
@@ -434,11 +435,9 @@ final class GLCMWC_Event_Repository {
 		$issues = GLCMWC_Install::issues_table();
 		$events = GLCMWC_Install::events_table();
 
-		$where  = '' === $status ? '1 = %d' : 'i.status = %s';
-		$wvalue = '' === $status ? 1 : $status;
+		// Sorting goes through placeholders so the SQL stays static: one CASE per column and direction.
+		$sort = $orderby . '_' . strtolower( $order );
 
-		// $where and the ORDER BY clause are built from fixed strings above; every value is a placeholder.
-		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT i.*, COALESCE(l.lost, 0) AS lost, COALESCE(l.currency, '') AS currency
@@ -450,13 +449,31 @@ final class GLCMWC_Event_Repository {
 						GROUP BY fingerprint, attempt_id
 					) a GROUP BY a.fingerprint
 				) l ON l.fingerprint = i.fingerprint
-				WHERE {$where}
-				ORDER BY {$orderby} {$order}
+				WHERE ( %s = '' OR i.status = %s )
+				ORDER BY
+					CASE WHEN %s = 'last_seen_asc' THEN i.last_seen END ASC,
+					CASE WHEN %s = 'last_seen_desc' THEN i.last_seen END DESC,
+					CASE WHEN %s = 'first_seen_asc' THEN i.first_seen END ASC,
+					CASE WHEN %s = 'first_seen_desc' THEN i.first_seen END DESC,
+					CASE WHEN %s = 'event_count_asc' THEN i.event_count END ASC,
+					CASE WHEN %s = 'event_count_desc' THEN i.event_count END DESC,
+					CASE WHEN %s = 'lost_asc' THEN COALESCE(l.lost, 0) END ASC,
+					CASE WHEN %s = 'lost_desc' THEN COALESCE(l.lost, 0) END DESC,
+					i.last_seen DESC
 				LIMIT %d OFFSET %d",
 				$issues,
 				$events,
 				'js',
-				$wvalue,
+				$status,
+				$status,
+				$sort,
+				$sort,
+				$sort,
+				$sort,
+				$sort,
+				$sort,
+				$sort,
+				$sort,
 				$limit,
 				$offset
 			),
@@ -464,9 +481,8 @@ final class GLCMWC_Event_Repository {
 		);
 
 		$total = (int) $wpdb->get_var(
-			$wpdb->prepare( "SELECT COUNT(*) FROM %i i WHERE {$where}", $issues, $wvalue )
+			$wpdb->prepare( "SELECT COUNT(*) FROM %i i WHERE ( %s = '' OR i.status = %s )", $issues, $status, $status )
 		);
-		// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
 
 		return array(
 			'rows'  => (array) $rows,
@@ -573,27 +589,46 @@ final class GLCMWC_Event_Repository {
 			)
 		);
 
-		list( $where, $values ) = self::event_where( $args );
-
+		$values = self::event_values( $args );
 		$order  = 'ASC' === strtoupper( $args['order'] ) ? 'ASC' : 'DESC';
 		$limit  = max( 1, absint( $args['per_page'] ) );
 		$offset = ( max( 1, absint( $args['page'] ) ) - 1 ) * $limit;
 		$table  = GLCMWC_Install::events_table();
 
-		// $where is a fixed list of "column = %s" clauses from event_where(); $order is ASC or DESC.
-		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
-		$rows = $wpdb->get_results(
+		// Values are passed as one array, which the placeholder counter cannot read.
+		// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
+		$rows  = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT * FROM %i WHERE {$where} ORDER BY created_at {$order}, id {$order} LIMIT %d OFFSET %d",
-				array_merge( array( $table ), $values, array( $limit, $offset ) )
+				"SELECT * FROM %i WHERE created_at >= %s
+					AND ( %s = '' OR source = %s )
+					AND ( %s = '' OR gateway = %s )
+					AND ( %s = '' OR checkout_type = %s )
+					AND ( %s = '' OR ( %s = 'recovered' AND recovered_order_id IS NOT NULL ) OR ( %s = 'lost' AND recovered_order_id IS NULL ) )
+					AND ( %s = '' OR fingerprint = %s )
+					AND ( %s = '' OR session_hash = %s )
+				ORDER BY
+					CASE WHEN %s = 'ASC' THEN created_at END ASC,
+					CASE WHEN %s = 'ASC' THEN id END ASC,
+					created_at DESC,
+					id DESC
+				LIMIT %d OFFSET %d",
+				array_merge( array( $table ), $values, array( $order, $order, $limit, $offset ) )
 			),
 			ARRAY_A
 		);
-
 		$total = (int) $wpdb->get_var(
-			$wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE {$where}", array_merge( array( $table ), $values ) )
+			$wpdb->prepare(
+				"SELECT COUNT(*) FROM %i WHERE created_at >= %s
+					AND ( %s = '' OR source = %s )
+					AND ( %s = '' OR gateway = %s )
+					AND ( %s = '' OR checkout_type = %s )
+					AND ( %s = '' OR ( %s = 'recovered' AND recovered_order_id IS NOT NULL ) OR ( %s = 'lost' AND recovered_order_id IS NULL ) )
+					AND ( %s = '' OR fingerprint = %s )
+					AND ( %s = '' OR session_hash = %s )",
+				array_merge( array( $table ), $values )
+			)
 		);
-		// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
+		// phpcs:enable WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
 
 		return array(
 			'rows'  => (array) $rows,
@@ -759,46 +794,34 @@ final class GLCMWC_Event_Repository {
 	}
 
 	/**
-	 * Build the WHERE clause for the event log.
+	 * Values for the event log WHERE clause, in placeholder order. An empty string switches a filter off.
 	 *
 	 * @param array $args Filters.
-	 * @return array{0: string, 1: array}
+	 * @return array
 	 */
-	private static function event_where( array $args ) {
-		$clauses = array( 'created_at >= %s' );
-		$values  = array( self::since( $args['days'] ) );
+	private static function event_values( array $args ) {
+		$source  = in_array( $args['source'], self::SOURCES, true ) ? $args['source'] : '';
+		$gateway = sanitize_key( (string) $args['gateway'] );
+		$type    = in_array( $args['checkout_type'], array( 'classic', 'block' ), true ) ? $args['checkout_type'] : '';
+		$status  = in_array( $args['status'], array( 'recovered', 'lost' ), true ) ? $args['status'] : '';
+		$finger  = self::is_fingerprint( $args['fingerprint'] ) ? $args['fingerprint'] : '';
+		$session = is_string( $args['session'] ) && 1 === preg_match( '/^[a-f0-9]{64}$/', $args['session'] ) ? $args['session'] : '';
 
-		if ( in_array( $args['source'], self::SOURCES, true ) ) {
-			$clauses[] = 'source = %s';
-			$values[]  = $args['source'];
-		}
-
-		if ( '' !== (string) $args['gateway'] ) {
-			$clauses[] = 'gateway = %s';
-			$values[]  = (string) $args['gateway'];
-		}
-
-		if ( in_array( $args['checkout_type'], array( 'classic', 'block' ), true ) ) {
-			$clauses[] = 'checkout_type = %s';
-			$values[]  = $args['checkout_type'];
-		}
-
-		if ( 'recovered' === $args['status'] ) {
-			$clauses[] = 'recovered_order_id IS NOT NULL';
-		} elseif ( 'lost' === $args['status'] ) {
-			$clauses[] = 'recovered_order_id IS NULL';
-		}
-
-		if ( self::is_fingerprint( $args['fingerprint'] ) ) {
-			$clauses[] = 'fingerprint = %s';
-			$values[]  = $args['fingerprint'];
-		}
-
-		if ( is_string( $args['session'] ) && 1 === preg_match( '/^[a-f0-9]{64}$/', $args['session'] ) ) {
-			$clauses[] = 'session_hash = %s';
-			$values[]  = $args['session'];
-		}
-
-		return array( implode( ' AND ', $clauses ), $values );
+		return array(
+			self::since( $args['days'] ),
+			$source,
+			$source,
+			$gateway,
+			$gateway,
+			$type,
+			$type,
+			$status,
+			$status,
+			$status,
+			$finger,
+			$finger,
+			$session,
+			$session,
+		);
 	}
 }

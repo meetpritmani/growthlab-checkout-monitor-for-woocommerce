@@ -84,12 +84,17 @@ final class GLCMWC_Fingerprint {
 	/**
 	 * Grouping hash for an error.
 	 *
+	 * The code is kept on each event but left out of the hash, so the same message from the
+	 * classic and block checkout (which report different codes) groups as one issue.
+	 *
 	 * @param string $source  Event source.
-	 * @param string $code    Error code, may be empty.
+	 * @param string $code    Error code (not hashed).
 	 * @param string $message Cleaned message.
 	 * @return string 32-character hash.
 	 */
 	public static function hash( $source, $code, $message ) {
-		return md5( $source . '|' . $code . '|' . self::normalize( $message ) );
+		unset( $code );
+
+		return md5( $source . '|' . self::normalize( $message ) );
 	}
 }
