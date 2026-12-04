@@ -1,7 +1,6 @@
 <?php
 /**
  * Plugin Name:       GrowthLab Checkout Monitor for WooCommerce
- * Plugin URI:        https://github.com/meetpritmani/growthlab-checkout-monitor-for-woocommerce
  * Description:       Logs every failed WooCommerce checkout attempt — validation errors, payment declines, Store API errors and checkout JavaScript crashes — and shows how much revenue they cost.
  * Version:           1.0.0
  * Author:            meetpritmani
