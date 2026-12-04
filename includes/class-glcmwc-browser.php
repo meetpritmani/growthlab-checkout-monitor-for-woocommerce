@@ -67,18 +67,24 @@ final class GLCMWC_Browser {
 			return;
 		}
 
-		$page_id       = $is_checkout ? wc_get_page_id( 'checkout' ) : wc_get_page_id( 'cart' );
-		$block_name    = $is_checkout ? 'woocommerce/checkout' : 'woocommerce/cart';
-		$checkout_type = $is_checkout ? ( has_block( $block_name, $page_id ) ? 'block' : 'classic' ) : '';
+		// Use the page being viewed: a shortcode checkout can live on a page other than the configured one.
+		$page_id = (int) get_queried_object_id();
+
+		if ( ! $page_id ) {
+			$page_id = $is_checkout ? wc_get_page_id( 'checkout' ) : wc_get_page_id( 'cart' );
+		}
+
+		$checkout_type = $is_checkout ? ( has_block( 'woocommerce/checkout', $page_id ) ? 'block' : 'classic' ) : '';
 
 		wp_enqueue_script(
 			self::HANDLE,
 			GLCMWC_PLUGIN_URL . 'assets/js/glcmwc-checkout.js',
 			array(),
 			GLCMWC_VERSION,
+			// Loaded in the head, not deferred: it must be listening before other scripts can throw
+			// during page load. It is under 3 KB and does nothing until an error or notice appears.
 			array(
-				'in_footer' => true,
-				'strategy'  => 'defer',
+				'in_footer' => false,
 			)
 		);
 
