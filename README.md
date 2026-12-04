@@ -5,7 +5,7 @@ Logs every failed WooCommerce checkout attempt (validation errors, payment decli
 | | |
 | --- | --- |
 | **Requires** | WordPress 6.4+, WooCommerce 8.0+, PHP 7.4+ |
-| **Tested with** | WordPress 7.1.5, WooCommerce 11.3.1, HPOS on and off |
+| **Tested with** | WordPress 7.1.5 and 7.2 RC4, WooCommerce 11.3.1, HPOS on and off |
 | **Depends on** | WooCommerce only. No build step, no bundled libraries, no external requests |
 | **License** | GPL-2.0-or-later |
 
