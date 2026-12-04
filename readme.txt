@@ -55,7 +55,7 @@ A shopper clicks **Place order** and sees "Your card was declined", "Please ente
 = Lightweight =
 
 * Nothing runs on a successful checkout. The plugin only writes when something fails.
-* The browser script loads on the cart and checkout pages only, is under 3 KB, uses no jQuery and never delays the page.
+* The browser script loads on the cart and checkout pages only, is about 2 KB compressed, uses no jQuery, and does nothing until an error or error message appears.
 * No build step, no bundled libraries.
 
 == Installation ==
@@ -90,7 +90,7 @@ One click of Place order. If that click produces three field errors, you see thr
 
 = Does it slow down my checkout? =
 
-No. Server-side capture only runs when an error happens, and the browser script is small, deferred, and sends its reports in the background.
+No. Server-side capture only runs when an error happens, and the browser script is about 2 KB compressed, does no work until an error appears, and sends its reports in the background.
 
 = Is any data sent outside my site? =
 

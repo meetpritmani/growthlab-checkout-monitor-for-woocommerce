@@ -82,7 +82,7 @@ final class GLCMWC_Browser {
 			array(),
 			GLCMWC_VERSION,
 			// Loaded in the head, not deferred: it must be listening before other scripts can throw
-			// during page load. It is under 3 KB and does nothing until an error or notice appears.
+			// during page load. It is about 2 KB compressed and does nothing until an error or notice appears.
 			array(
 				'in_footer' => false,
 			)

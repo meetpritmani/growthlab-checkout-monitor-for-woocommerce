@@ -20,6 +20,10 @@
 	var lastSubmitAt = 0;
 	var recent = {};
 	var seenNodes = typeof WeakSet === 'function' ? new WeakSet() : null;
+	var leaving = false;
+
+	// Browser noise that is not a checkout problem.
+	var BENIGN = /transition was (aborted|skipped)|view ?transition|the operation was aborted|aborterror|resizeobserver loop/i;
 
 	var BANNERS = '.woocommerce-error, .woocommerce-NoticeGroup-checkout .woocommerce-error, .wc-block-components-notice-banner.is-error, .wc-block-store-notice.is-error';
 	var INLINE = '.wc-block-components-validation-error';
@@ -93,14 +97,27 @@
 		}
 	}
 
+	// Errors thrown while the page is being left (redirect to order received, etc.) are not shopper-facing.
+	window.addEventListener( 'pagehide', function () {
+		leaving = true;
+	} );
+
+	window.addEventListener( 'beforeunload', function () {
+		leaving = true;
+	} );
+
 	// JavaScript errors.
 	window.addEventListener( 'error', function ( event ) {
+		if ( leaving ) {
+			return;
+		}
+
 		// Ignore failed resource loads and opaque cross-origin errors.
 		if ( event.target && event.target !== window ) {
 			return;
 		}
 
-		if ( ! event.message || event.message === 'Script error.' ) {
+		if ( ! event.message || event.message === 'Script error.' || BENIGN.test( event.message ) ) {
 			return;
 		}
 
@@ -115,9 +132,16 @@
 		var reason = event.reason;
 		var message = reason && reason.message ? reason.message : String( reason || '' );
 
-		if ( message && message !== 'undefined' ) {
-			send( 'js', 'Unhandled promise rejection: ' + message );
+		if ( leaving || ! message || message === 'undefined' ) {
+			return;
 		}
+
+		// Aborted fetches and page/view transitions are normal browser behaviour, not errors.
+		if ( ( reason && reason.name === 'AbortError' ) || BENIGN.test( message ) ) {
+			return;
+		}
+
+		send( 'js', 'Unhandled promise rejection: ' + message );
 	} );
 
 	// Remember Place order clicks so inline field errors count only after a real attempt.

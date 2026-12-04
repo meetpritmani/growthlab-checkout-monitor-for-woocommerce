@@ -73,7 +73,7 @@ final class GLCMWC_Settings_Page {
 		echo '<tr><th scope="row">' . esc_html__( 'Browser capture', 'growthlab-checkout-monitor-for-woocommerce' ) . '</th><td><label>';
 		echo '<input type="checkbox" name="' . esc_attr( $name ) . '[browser_capture]" value="1"' . checked( 1, (int) $s['browser_capture'], false ) . ' /> ';
 		esc_html_e( 'Record JavaScript errors and the error messages shoppers see on the cart and checkout pages', 'growthlab-checkout-monitor-for-woocommerce' );
-		echo '</label><p class="description">' . esc_html__( 'Loads a small script (under 3 KB) on those two pages only. Catches block checkout field errors that never reach the server.', 'growthlab-checkout-monitor-for-woocommerce' ) . '</p></td></tr>';
+		echo '</label><p class="description">' . esc_html__( 'Loads a small script (about 2 KB compressed) on those two pages only. Catches block checkout field errors that never reach the server.', 'growthlab-checkout-monitor-for-woocommerce' ) . '</p></td></tr>';
 
 		// Ignore roles.
 		echo '<tr><th scope="row">' . esc_html__( 'Ignore these roles', 'growthlab-checkout-monitor-for-woocommerce' ) . '</th><td><fieldset>';

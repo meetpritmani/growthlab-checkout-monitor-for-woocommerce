@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T17:40:33+00:00\n"
+"POT-Creation-Date: 2026-12-04T07:14:29+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: growthlab-checkout-monitor-for-woocommerce\n"
@@ -436,7 +436,7 @@ msgid "Record JavaScript errors and the error messages shoppers see on the cart 
 msgstr ""
 
 #: includes/admin/class-glcmwc-settings-page.php:76
-msgid "Loads a small script (under 3 KB) on those two pages only. Catches block checkout field errors that never reach the server."
+msgid "Loads a small script (about 2 KB compressed) on those two pages only. Catches block checkout field errors that never reach the server."
 msgstr ""
 
 #: includes/admin/class-glcmwc-settings-page.php:79
