@@ -150,6 +150,12 @@
 		function ( event ) {
 			if ( event.target && event.target.closest && event.target.closest( SUBMIT ) ) {
 				lastSubmitAt = Date.now();
+
+				// Field errors already on screen before the click block this attempt too,
+				// but no new node appears for the observer, so look for them directly.
+				window.setTimeout( function () {
+					scan( document.body );
+				}, 500 );
 			}
 		},
 		true

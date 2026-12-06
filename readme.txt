@@ -4,7 +4,7 @@ Tags: checkout, failed orders, payment errors, conversion, woocommerce
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -118,10 +118,13 @@ Yes, with the `glcmwc_recovery_window` filter (seconds, default 3600).
 
 == Changelog ==
 
+= 1.0.1 =
+* Fix: on the block checkout, a field error that was already showing when Place order was clicked is now recorded.
+
 = 1.0.0 =
 * First release.
 
 == Upgrade Notice ==
 
-= 1.0.0 =
-First release.
+= 1.0.1 =
+Records block checkout field errors that were already on screen when Place order was clicked.
